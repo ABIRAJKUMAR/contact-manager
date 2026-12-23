@@ -2,372 +2,456 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contactly | Contact Manager</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contactly | Smart Contact Manager</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #f4f6fb;
-            color: #1e293b;
-        }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f6fc;
+    color: #1e293b;
+}
 
-        .navbar {
-            background: #ffffff;
-            padding: 20px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #e5e7eb;
-        }
+.navbar {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8eaf0;
+}
 
-        .logo {
-            font-size: 25px;
-            font-weight: 800;
-            color: #4f46e5;
-        }
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #5546e8;
+}
 
-        .logo span {
-            color: #1e293b;
-        }
+.logo span {
+    color: #1e293b;
+}
 
-        .profile {
-            background: #eef2ff;
-            color: #4f46e5;
-            padding: 10px 16px;
-            border-radius: 30px;
-            font-weight: 600;
-        }
+.profile {
+    background: #eeedff;
+    color: #5546e8;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+}
 
-        .container {
-            max-width: 1100px;
-            margin: 45px auto;
-            padding: 0 20px;
-        }
+.container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 22px;
+}
 
-        .welcome {
-            margin-bottom: 30px;
-        }
+.welcome {
+    margin-bottom: 28px;
+}
 
-        .welcome h1 {
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
 
-        .welcome p {
-            color: #64748b;
-        }
+.welcome p {
+    color: #788397;
+}
 
-        .dashboard {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 25px;
-        }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
 
-        .card {
-            background: white;
-            border-radius: 16px;
-            padding: 25px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.04);
-            border: 1px solid #edf0f5;
-        }
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #eceef5;
+    box-shadow: 0 5px 20px rgba(30,41,59,0.03);
+}
 
-        .card h2 {
-            font-size: 20px;
-            margin-bottom: 22px;
-        }
+.stat-label {
+    color: #7b8497;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
 
-        .form-group {
-            margin-bottom: 17px;
-        }
+.stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: #5546e8;
+}
 
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
+.dashboard {
+    display: grid;
+    grid-template-columns: 0.9fr 1.5fr;
+    gap: 24px;
+    align-items: start;
+}
 
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #dce1eb;
-            border-radius: 9px;
-            font-size: 14px;
-            outline: none;
-        }
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 17px;
+    border: 1px solid #eceef5;
+    box-shadow: 0 5px 22px rgba(30,41,59,0.035);
+}
 
-        input:focus {
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px #e0e7ff;
-        }
+.card h2 {
+    font-size: 19px;
+    margin-bottom: 22px;
+}
 
-        button {
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            border-radius: 9px;
-            transition: 0.2s;
-        }
+.form-group {
+    margin-bottom: 17px;
+}
 
-        .add-btn {
-            width: 100%;
-            padding: 14px;
-            background: #4f46e5;
-            color: white;
-            font-size: 15px;
-        }
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
 
-        .add-btn:hover {
-            background: #3730a3;
-        }
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfe3ec;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
 
-        .search-box {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
+input:focus {
+    border-color: #6658ed;
+    box-shadow: 0 0 0 3px #eeedff;
+}
 
-        .search-btn {
-            padding: 0 20px;
-            background: #4f46e5;
-            color: white;
-        }
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 10px;
+    transition: 0.2s;
+}
 
-        .clear-btn {
-            padding: 0 15px;
-            background: #eef2ff;
-            color: #4f46e5;
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            border-radius: 9px;
-            font-size: 14px;
-        }
+.add-btn {
+    width: 100%;
+    padding: 14px;
+    color: white;
+    background: linear-gradient(120deg, #6658ed, #4838d4);
+    font-size: 14px;
+    box-shadow: 0 5px 12px rgba(85,70,232,0.2);
+}
 
-        .contact {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 17px;
-            border: 1px solid #edf0f5;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            transition: 0.2s;
-        }
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(85,70,232,0.25);
+}
 
-        .contact:hover {
-            border-color: #a5b4fc;
-            background: #fafaff;
-        }
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
 
-        .avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: #e0e7ff;
-            color: #4f46e5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
+.section-heading h2 {
+    margin: 0;
+}
 
-        .contact-info {
-            flex: 1;
-            min-width: 0;
-        }
+.search-box {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 20px;
+}
 
-        .contact-info h3 {
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
+.search-btn {
+    padding: 0 18px;
+    color: white;
+    background: #5546e8;
+}
 
-        .contact-info p {
-            font-size: 13px;
-            color: #64748b;
-            margin-top: 3px;
-            overflow-wrap: anywhere;
-        }
+.clear-btn {
+    padding: 12px;
+    background: #eeedff;
+    color: #5546e8;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
 
-        .delete-btn {
-            background: #fee2e2;
-            color: #dc2626;
-            padding: 9px 12px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            flex-shrink: 0;
-        }
+.contact {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    margin-bottom: 12px;
+    transition: 0.2s;
+}
 
-        .delete-btn:hover {
-            background: #fecaca;
-        }
+.contact:hover {
+    border-color: #b9b1ff;
+    background: #fafaff;
+    transform: translateY(-2px);
+}
 
-        .empty {
-            text-align: center;
-            padding: 35px 10px;
-            color: #94a3b8;
-        }
+.avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #eeedff;
+    color: #5546e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 800;
+}
 
-        .empty-icon {
-            font-size: 35px;
-            margin-bottom: 10px;
-        }
+.contact-info {
+    flex: 1;
+    min-width: 0;
+}
 
-        .footer {
-            text-align: center;
-            padding: 30px;
-            color: #94a3b8;
-            font-size: 13px;
-        }
+.contact-info h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
 
-        @media (max-width: 750px) {
-            .dashboard {
-                grid-template-columns: 1fr;
-            }
+.contact-info p {
+    font-size: 12px;
+    color: #7b8497;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
 
-            .welcome h1 {
-                font-size: 25px;
-            }
+.delete-btn {
+    text-decoration: none;
+    background: #fff0f0;
+    color: #dc4444;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
 
-            .navbar {
-                padding: 18px 5%;
-            }
+.delete-btn:hover {
+    background: #ffe0e0;
+}
 
-            .container {
-                margin-top: 28px;
-            }
+.empty {
+    text-align: center;
+    padding: 38px 10px;
+    color: #8791a3;
+}
 
-            .contact {
-                gap: 10px;
-                padding: 12px;
-            }
-        }
-    </style>
+.empty-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.footer {
+    text-align: center;
+    padding: 28px;
+    color: #9aa2b1;
+    font-size: 12px;
+}
+
+@media(max-width: 800px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .navbar {
+        padding: 17px 5%;
+    }
+
+    .container {
+        margin-top: 25px;
+        padding: 0 14px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .contact {
+        gap: 9px;
+        padding: 11px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .delete-btn {
+        padding: 8px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <nav class="navbar">
-        <div class="logo">Contact<span>ly.</span></div>
-        <div class="profile">My Workspace</div>
-    </nav>
+<nav class="navbar">
+    <div class="logo">Contact<span>ly.</span></div>
+    <div class="profile">MY WORKSPACE</div>
+</nav>
 
-    <main class="container">
+<main class="container">
 
-        <section class="welcome">
-            <h1>Contact Management 👋</h1>
-            <p>Organize your contacts. Stay connected with everyone.</p>
-        </section>
+    <section class="welcome">
+        <h1>Welcome to Contactly 👋</h1>
+        <p>Your personal space to manage and organize connections.</p>
+    </section>
 
-        <section class="dashboard">
+    <section class="stats">
 
-            <!-- Add Contact -->
-            <div class="card">
-                <h2>✚ Add New Contact</h2>
+        <div class="stat-card">
+            <div class="stat-label">Contacts Displayed</div>
+            <div class="stat-value">{{ contacts|length }}</div>
+        </div>
 
-                <form method="POST">
+        <div class="stat-card">
+            <div class="stat-label">Workspace Status</div>
+            <div class="stat-value" style="font-size:20px;color:#16a36a">
+                ● Active
+            </div>
+        </div>
 
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" name="name"
-                               placeholder="Enter full name" required>
-                    </div>
+    </section>
 
-                    <div class="form-group">
-                        <label>Phone Number</label>
-                        <input type="tel" name="phone"
-                               placeholder="Enter phone number" required>
-                    </div>
+    <section class="dashboard">
 
-                    <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" name="email"
-                               placeholder="Enter email address" required>
-                    </div>
+        <div class="card">
+            <h2>✚ Add New Contact</h2>
 
-                    <button type="submit" class="add-btn">
-                        + Save Contact
-                    </button>
+            <form method="POST">
 
-                </form>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name"
+                           placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone"
+                           placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter email address" required>
+                </div>
+
+                <button type="submit" class="add-btn">
+                    + Save Contact
+                </button>
+
+            </form>
+        </div>
+
+        <div class="card">
+
+            <div class="section-heading">
+                <h2>My Contacts</h2>
             </div>
 
-            <!-- Contact List -->
-            <div class="card">
+            <form method="GET" class="search-box">
+                <input type="text" name="search"
+                       placeholder="Search by name..."
+                       value="{{ search }}">
 
-                <h2>My Contacts</h2>
+                <button type="submit" class="search-btn">
+                    Search
+                </button>
 
-                <form method="GET" class="search-box">
-                    <input type="text" name="search"
-                           placeholder="Search by name..."
-                           value="{{ search }}">
+                {% if search %}
+                <a href="/" class="clear-btn">Clear</a>
+                {% endif %}
+            </form>
 
-                    <button type="submit" class="search-btn">
-                        Search
-                    </button>
+            <div class="contact-list">
 
-                    {% if search %}
-                    <a href="/" class="clear-btn">Clear</a>
-                    {% endif %}
-                </form>
+                {% for contact in contacts %}
 
-                <div class="contact-list">
+                <div class="contact">
 
-                    {% for contact in contacts %}
-
-                    <div class="contact">
-
-                        <div class="avatar">
-                            {{ contact.name[0]|upper }}
-                        </div>
-
-                        <div class="contact-info">
-                            <h3>{{ contact.name }}</h3>
-                            <p>☎ {{ contact.phone }}</p>
-                            <p>✉ {{ contact.email }}</p>
-                        </div>
-
-                        <a href="/delete/{{ contact.id }}"
-                           class="delete-btn"
-                           onclick="return confirm('Delete this contact?')">
-                            Delete
-                        </a>
-
+                    <div class="avatar">
+                        {{ contact.name[0]|upper }}
                     </div>
 
-                    {% else %}
-
-                    <div class="empty">
-                        <div class="empty-icon">📭</div>
-                        <h3>No contacts found</h3>
-                        <p>Add a new contact to get started.</p>
+                    <div class="contact-info">
+                        <h3>{{ contact.name }}</h3>
+                        <p>☎ {{ contact.phone }}</p>
+                        <p>✉ {{ contact.email }}</p>
                     </div>
 
-                    {% endfor %}
+                    <a href="/delete/{{ contact.id }}"
+                       class="delete-btn"
+                       onclick="return confirm('Delete this contact?')">
+                        Delete
+                    </a>
 
                 </div>
 
+                {% else %}
+
+                <div class="empty">
+                    <div class="empty-icon">📭</div>
+                    <h3>No contacts found</h3>
+                    <p>Add a new contact to get started.</p>
+                </div>
+
+                {% endfor %}
+
             </div>
 
-        </section>
+        </div>
 
-    </main>
+    </section>
 
-    <footer class="footer">
-        Contactly © 2026 | Built with Python Flask
-    </footer>
+</main>
+
+<footer class="footer">
+    Contactly © 2026 | Built with Python Flask & Docker
+</footer>
 
 </body>
 </html>
