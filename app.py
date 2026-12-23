@@ -34,8 +34,9 @@ def home():
     return render_template(
         "index.html",
         contacts=filtered_contacts,
-        search=search
-    )
+        search=search,
+        total_contacts=len(contacts)
+)
 
 
 @app.route("/delete/<int:contact_id>")
